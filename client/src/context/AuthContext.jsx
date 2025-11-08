@@ -18,8 +18,11 @@ export const AuthProvider = ({ children }) => {
 
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
+  // Ensure API_URL ends with /api if it doesn't already
+  const baseURL = API_URL.endsWith('/api') ? API_URL : `${API_URL}/api`;
+
   // Configure axios defaults
-  axios.defaults.baseURL = API_URL;
+  axios.defaults.baseURL = baseURL;
 
   // Add token to requests
   axios.interceptors.request.use(
